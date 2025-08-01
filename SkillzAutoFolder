@@ -1,0 +1,27 @@
+#!/bin/zsh
+
+# Base location where folders will be created
+TARGET_DIR="$HOME/Documents/Projects"
+
+# Define an array of relative folder paths
+folders=(
+  "ClientAlpha/Briefs"
+  "ClientAlpha/Assets"
+  "ClientAlpha/Deliverables"
+  "ClientBeta/Research"
+  "ClientBeta/Final"
+)
+
+# Create base directory if it doesn't exist
+mkdir -p "$TARGET_DIR"
+
+# Loop through folder paths and create them
+for folder in "${folders[@]}"; do
+  mkdir -p "$TARGET_DIR/$folder"
+  echo "Created: $TARGET_DIR/$folder"
+done
+
+# Optional: Open the root folder in Finder
+# open "$TARGET_DIR"
+
+echo "✅ Folder structure created successfully!"
